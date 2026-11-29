@@ -1,1 +1,1 @@
-export const dummyProfileImage = "https://cyber.comolho.com/researcher/profile/dummy/9a0652dbba256c62/avatar/"
+export const dummyProfileImage = "https://img.magnific.com/premium-vector/cartoon-illustration-manager_272293-4622.jpg?semt=ais_hybrid&w=740&q=80"

@@ -2,26 +2,35 @@ import { StyleSheet, Text, View } from 'react-native'
 import React, { useEffect } from 'react'
 import Screen from '../../../layout/Screen'
 import { vh, vmin } from '../../../utils/dimensions'
-import { useProfileStore } from '../../../store/useProfileStore'
 import Header from '../../../components/Header'
 import useInitData from '../api/useInitData'
-import useFeedStore from '../../../store/useFeedStore'
 import { colors } from '../../../theme/colors'
-import Swiper from 'react-native-deck-swiper'
 import UserCard from '../../../components/UserCard'
+import useFeedQuery from '../api/useFeedQuery'
+import { UserProfile } from '../../../types/userType'
+import useFeedStore from '../../../store/useFeedStore'
 
 const Home = () => {
     useInitData()
-    const { profile } = useProfileStore()
-    const { feed } = useFeedStore()
-
-
+    const { data } = useFeedQuery()
+    const { feed, setFeed } = useFeedStore()
+    useEffect(() => {
+        if (data?.data) {
+            setFeed(data.data)
+        }
+    }, [data?.data])
 
     return (
         <Screen>
             <Header headerText='Feed' showLogoutIcon />
             <View style={styles.container}>
-                <UserCard user={feed[0]} />
+                {feed.length === 0 ? (
+                    <Text style={styles.emptyText}>No more profiles to show</Text>
+                ) : (
+                    feed.map((item: UserProfile, index: number) => (
+                        <UserCard key={item._id} item={item} index={index} />
+                    ))
+                )}
             </View>
         </Screen>
     )
@@ -48,5 +57,10 @@ const styles = StyleSheet.create({
     text: {
         textAlign: "center",
         fontSize: vmin(20),
-    }
+    },
+    emptyText: {
+        fontSize: vmin(16),
+        color: colors.darkBlue,
+        marginBottom: vh(12),
+    },
 })

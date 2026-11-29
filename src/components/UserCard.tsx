@@ -1,29 +1,43 @@
-import { Image, StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { Alert, Image, StyleSheet, Text, View } from 'react-native'
+import React, { useMemo } from 'react'
 import { UserProfile } from '../types/userType'
 import { vh, vmin, vw } from '../utils/dimensions';
 import { colors } from '../theme/colors';
 import { dummyProfileImage } from '../contants';
 import Button from './Button';
+import useFeedStore from '../store/useFeedStore';
+import useAcceptIgnore from '../features/home/api/useAcceptIgnore';
+import useIntrestedMutation from '../features/home/api/useIntrestedMutation';
 
 interface UserCardProps {
-    user: UserProfile;
+    item: UserProfile;
+    index: number
 }
 
-const UserCard = ({ user }: UserCardProps) => {
+const UserCard = ({ item, index }: UserCardProps) => {
+    const { setFeed, feed } = useFeedStore()
+    // const { acceptRequest } = useAcceptIgnore()
+    const { mutate: intrest } = useIntrestedMutation()
+
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, {
+            zIndex: 10 - index,
+            opacity: 1,
+            transform: [{ scale: 1 }, { translateY: 0 }]
+        }]}>
             <View style={styles.profileStyle}>
-                <Image source={{ uri: user?.photoUrl || dummyProfileImage }} style={styles.imageStyle} />
+                <Image source={{ uri: item?.photoUrl || dummyProfileImage }} style={styles.imageStyle} />
                 <View>
-                    <Text style={styles.textStyle} >{user?.firstName} {user?.lastName}</Text>
-                    <Text style={styles.about} >{user?.about} </Text>
+                    <Text style={styles.textStyle} >{item?.firstName} {item?.lastName}</Text>
+                    <Text style={styles.about} >{item?.about} </Text>
                 </View>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', columnGap: vmin(20) }}>
                 <Button style={[styles.button, { backgroundColor: colors.darkMaroon }]}
-                    title='Ignore' textStyle={{ color: colors.lightRed }} />
-                <Button style={styles.button} title='Intrested' textStyle={{ color: colors.lightMint }} />
+                    title='Ignore' textStyle={{ color: colors.lightRed }} onPress={() => {
+                        setFeed(feed.slice(1))
+                    }} />
+                <Button style={styles.button} title='Intrested' textStyle={{ color: colors.lightMint }} onPress={() => intrest(item?._id)} />
             </View>
         </View>
     )
@@ -38,7 +52,8 @@ const styles = StyleSheet.create({
         borderRadius: vmin(10),
         borderWidth: 0.5,
         backgroundColor: colors.deepNavy,
-        padding: vmin(16)
+        padding: vmin(16),
+        position: 'absolute'
     },
     profileStyle: {
         height: vh(350),

@@ -13,6 +13,5 @@ export type LoginResponse = {
 
 export const loginApi = async (payload: LoginPayload): Promise<LoginResponse> => {
     const res = await client.post<LoginResponse>(ENDPOINTS.AUTH.LOGIN, payload);
-    console.log("res", res)
     return res.data;
 };

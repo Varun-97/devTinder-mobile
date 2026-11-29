@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { tokenStorage } from '../utils/tokenStorage';
 
-const BASE_URL = 'http://16.171.28.248/api/';
+const BASE_URL = 'https://devtinder.win/api/';
 
 const client = axios.create({
     baseURL: BASE_URL,
@@ -20,7 +20,6 @@ client.interceptors.response.use(
     async (error) => {
         if (error.response?.status === 401) {
             await tokenStorage.clearToken();
-
         }
         return Promise.reject(error);
     }
