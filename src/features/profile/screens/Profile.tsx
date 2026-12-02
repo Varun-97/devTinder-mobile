@@ -26,7 +26,6 @@ const DISPLAY_FIELDS: DisplayField[] = [
 const Profile = () => {
     const { profile } = useProfileStore()
     const navigation = useNavigation()
-    console.log("profile", profile)
 
     const handlePress = useCallback(() => {
         navigation.navigate('EditProfile')

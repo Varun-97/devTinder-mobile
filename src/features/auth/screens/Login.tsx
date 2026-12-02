@@ -12,26 +12,6 @@ const Login = () => {
     const [email, setEmail] = useState('happy@gmail.com')
     const [password, setPassword] = useState('Test@123')
 
-    useEffect(() => {
-        fetch('http://16.171.28.248/api/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                email: 'happy@gmail.com',
-                password: 'Test@123',
-            }),
-        })
-            .then(async response => {
-                console.log('STATUS:', response.status);
-                console.log('BODY:', await response.text());
-            })
-            .catch(error => {
-                console.log('FETCH ERROR:', error);
-            });
-    }, [])
-
     const handleOnChange = useCallback((text: string) => {
         setEmail(text)
     }, [])

@@ -8,9 +8,10 @@ interface EditProfileFieldProps extends TextInputProps {
     label: string;
     value: string;
     onChangeText: (text: string) => void;
+    error?: string;
 }
 
-const EditProfileField = ({ label, value, onChangeText, ...rest }: EditProfileFieldProps) => {
+const EditProfileField = ({ label, value, onChangeText, error, ...rest }: EditProfileFieldProps) => {
     return (
         <View style={styles.container}>
             <Text style={styles.label}>{label}</Text>
@@ -21,6 +22,7 @@ const EditProfileField = ({ label, value, onChangeText, ...rest }: EditProfileFi
                 placeholderTextColor={colors.bluishWhite}
                 {...rest}
             />
+            {error && <Text style={{ color: 'red' }}>{error}</Text>}
         </View>
     )
 }

@@ -13,9 +13,13 @@ import Ionicons from '@react-native-vector-icons/ionicons'
 import useEditProfileMutation from '../api/useEditProfileMutation';
 
 const EditProfileSchema = z.object({
-    about: z.string().max(500, 'About must be less than 500 characters'),
+    about: z.string().max(500, 'About must be less than 500 characters').min(10, 'About must be at least 10 characters').optional(),
     skill: z.array(z.string()).max(500, 'Skill must be less than 20 characters').optional(),
 });
+
+type ErrorState = {
+    [key: string]: string |undefined;
+}
 
 const EditProfile = () => {
     const { profile } = useProfileStore()
@@ -26,9 +30,8 @@ const EditProfile = () => {
     const [skill, setSkill] = useState(
         Array.isArray(profile?.skill) ? profile.skill.join(', ') : profile?.skill ?? ''
     )
-    console.log("Array.isArray(profile?.skill)", Array.isArray(profile?.skill))
     const [profileImage, setProfileImage] = useState(profile?.photoUrl)
-    const [error, setError] = useState({})
+    const [error, setError] = useState<ErrorState>({})
     const { mutate: editProfileMutate } = useEditProfileMutation()
 
 
@@ -120,12 +123,14 @@ const EditProfile = () => {
                     multiline
                     numberOfLines={3}
                     style={styles.multilineInput}
+                    error={error?.about}
                 />
                 <EditProfileField
                     label='Skill - Provide skills by coma ","'
                     value={skill}
                     onChangeText={setSkill}
                     placeholder='e.g. React, Node, Python'
+                    error={error?.skill}
                 />
 
                 <Button
