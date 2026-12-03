@@ -1,13 +1,12 @@
-import { Alert, Image, StyleSheet, Text, View } from 'react-native'
-import React, { useMemo } from 'react'
+import { Image, StyleSheet, Text, View } from 'react-native'
+import React from 'react'
 import { UserProfile } from '../types/userType'
 import { vh, vmin, vw } from '../utils/dimensions';
 import { colors } from '../theme/colors';
 import { dummyProfileImage } from '../contants';
 import Button from './Button';
-import useFeedStore from '../store/useFeedStore';
-import useAcceptIgnore from '../features/home/api/useAcceptIgnore';
 import useIntrestedMutation from '../features/home/api/useIntrestedMutation';
+import useIgnoreMutation from '../features/home/api/useIgnoreMutation';
 
 interface UserCardProps {
     item: UserProfile;
@@ -15,9 +14,8 @@ interface UserCardProps {
 }
 
 const UserCard = ({ item, index }: UserCardProps) => {
-    const { setFeed, feed } = useFeedStore()
-    // const { acceptRequest } = useAcceptIgnore()
-    const { mutate: intrest } = useIntrestedMutation()
+    const { mutate: intrest, isPending: isIntrestPending } = useIntrestedMutation()
+    const { mutate: ignore, isPending: isIgnorePending } = useIgnoreMutation()
 
     return (
         <View style={[styles.container, {
@@ -33,11 +31,30 @@ const UserCard = ({ item, index }: UserCardProps) => {
                 </View>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', columnGap: vmin(20) }}>
-                <Button style={[styles.button, { backgroundColor: colors.darkMaroon }]}
-                    title='Ignore' textStyle={{ color: colors.lightRed }} onPress={() => {
-                        setFeed(feed.slice(1))
-                    }} />
-                <Button style={styles.button} title='Intrested' textStyle={{ color: colors.lightMint }} onPress={() => intrest(item?._id)} />
+                <Button
+                    style={[styles.button, { backgroundColor: colors.darkMaroon }]}
+                    title='Ignore'
+                    textStyle={{ color: colors.lightRed }}
+                    loading={isIgnorePending}
+                    disabled={isIntrestPending}
+                    onPress={() => {
+                        if (item?._id) {
+                            ignore(item._id)
+                        }
+                    }}
+                />
+                <Button
+                    style={styles.button}
+                    title='Intrested'
+                    textStyle={{ color: colors.lightMint }}
+                    loading={isIntrestPending}
+                    disabled={isIgnorePending}
+                    onPress={() => {
+                        if (item?._id) {
+                            intrest(item._id)
+                        }
+                    }}
+                />
             </View>
         </View>
     )

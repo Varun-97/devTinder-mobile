@@ -9,7 +9,7 @@ import { colors } from '../theme/colors'
 import useLogoutMutation from '../features/home/api/useLogoutMutation'
 import { useProfileStore } from '../store/useProfileStore'
 
-const Header = ({ headerText, showLogoutIcon = false }: { headerText: string, showLogoutIcon?: boolean }) => {
+const Header = ({ headerText, showLogoutIcon = false, showBackIcon = false }: { headerText: string, showLogoutIcon?: boolean, showBackIcon?: boolean }) => {
     const navigation = useNavigation()
     const { mutate: logout } = useLogoutMutation()
     const { profile } = useProfileStore()
@@ -17,12 +17,12 @@ const Header = ({ headerText, showLogoutIcon = false }: { headerText: string, sh
         <View style={styles.container}>
             <TouchableOpacity style={{ alignItems: 'center', justifyContent: 'center' }}
                 onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Profile')}>
-                {navigation.canGoBack() ?
+                {showBackIcon ? navigation.canGoBack() ?
                     <Ionicons name="arrow-back-sharp" size={vmin(24)} color={colors.levender} /> :
                     <View style={styles.profileIcon}>
                         {profile?.photoUrl ? <Image style={styles.profileIcon} source={{ uri: profile.photoUrl }} /> :
                             <Text style={styles.profileInitial}>{profile?.firstName[0]}</Text>}
-                    </View>}
+                    </View> : null}
             </TouchableOpacity>
 
             <Text style={styles.header}>{headerText}</Text>

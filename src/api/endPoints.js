@@ -12,7 +12,11 @@ export const ENDPOINTS = {
     },
     CONNECTION: {
         ACCEPT: "/request/send/accepted/",
-        IGNORE: "/request/send/ignore/",
-        INTRESTED: "/request/send/interested/"
+        IGNORE: "/request/send/ignored/",
+        INTRESTED: "/request/send/interested/",
+        CONNECTIONS: "/user/connections",
+        CONNECTION_REQUESTS_RECEIVED: "/user/requests/received",
+        REVIEW_ACCEPTED: "/request/review/accepted/",
+        REVIEW_REJECTED: "/request/review/rejected/",
     }
 };
